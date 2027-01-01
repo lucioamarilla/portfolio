@@ -12,17 +12,17 @@
 .on-monitor #main-view { inset: auto; max-width: none; margin: 0; }
 #side-view { left: 0; top: 0; padding: 3px; transform-origin: 0 0; display: flex; flex-direction: column; gap: 4px; }
 #side-view.is-offscreen { visibility: hidden; }
-#side-projects { flex: 1; }
+#side-projects { flex: 1; padding-block: 5px; }
 #bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 3px 12px; font-size: 13px; line-height: 1.5; }
 #bar > :first-child, #bar > :last-child { width: 14ch; } #bar-clock { text-align: right; color: #a9d18e; }
 #bar-spaces { display: flex; gap: 2px; }
 #bar-spaces i { min-width: 24px; text-align: center; font-style: normal; color: #0c1a22; background: #4b7f95; border-radius: 9px; }
 #bar-spaces .is-active { min-width: 42px; background: #a9c3ff; }
 #terminal { flex: 1; display: flex; flex-direction: column; border-color: #a32a30; }
-.side { padding: 9px 13px; overflow: auto; }
-#desktop .side, #desktop .side button { font-size: inherit; line-height: 1.32; }
+.side { padding: 6px 13px; overflow: auto; }
+#desktop .side, #desktop .side button { font-size: inherit; line-height: 1.2; }
 .side h2 { margin-bottom: 3px; color: var(--t-yellow); }
-.side li button { display: grid; grid-template-columns: 25ch 1fr; gap: 1ch; width: 100%; padding: 1px 0; text-align: left; background: none; border: 0; }
+.side li button { display: grid; grid-template-columns: 25ch 1fr; gap: 1ch; width: 100%; padding: 0; line-height: 1.2; text-align: left; background: none; border: 0; }
 .side li button:hover { color: #000; background: var(--t-yellow); }
 .side li small { font-size: 1em; color: var(--t-magenta); }
 .side li button:hover small { color: inherit; }

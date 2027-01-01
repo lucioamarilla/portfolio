@@ -128,7 +128,7 @@ address dt { color: #55514a; }
 
 @media (max-width: 1020px) {
   .lead, .inventory, .studies, .ending { grid-template-columns: minmax(0, 1fr); }
-  .papers > *, .papers > :nth-child(2n) { grid-column: span 6; margin-top: 0; } .papers > :last-child { grid-column: 1 / -1; }
+  .papers > *, .papers > :nth-child(2n) { grid-column: span 6; margin-top: 0; } .papers > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .item-view { position: static; }
   .item-stage { aspect-ratio: 1 / .7; }
 }

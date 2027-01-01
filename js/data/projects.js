@@ -21,6 +21,23 @@ export const projects = [
     model: 'red' // comando que abre su recorrido 3D
   },
   {
+    id: 'argos',
+    name: 'Argos',
+    area: 'Seguridad',
+    summary: 'Dice qué fallas de seguridad conocidas afectan a las PC de una empresa y qué conviene actualizar primero. Si no puede saberlo, responde «no lo sé».',
+    details: [
+      'Cruza el inventario de cada PC con fuentes oficiales: CISA KEV, NVD, EPSS, MSRC, Debian, Ubuntu y Red Hat, entre otras.',
+      'Evalúa 19 programas y los parches de Windows, Ubuntu, Debian y Red Hat.',
+      'Cada empresa ve solo sus datos, con seguridad por filas en PostgreSQL y roles de administrador y de solo lectura.',
+      'Más de 500 pruebas automáticas. En 129 casos conocidos no dio falsos negativos ni falsos positivos.',
+      'Scripts de inventario para Linux y Windows, reportes en PDF e interfaz en español, inglés y portugués.',
+      'Por ahora corre en una sola máquina: falta prepararlo para datos reales y probar el script en un Windows real.'
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'Claude Code'],
+    status: 'En curso, desde diciembre de 2026',
+    url: 'https://github.com/lucioamarilla/argos'
+  },
+  {
     id: 'laboratorio-redes',
     name: 'Laboratorio de redes',
     area: 'Redes',

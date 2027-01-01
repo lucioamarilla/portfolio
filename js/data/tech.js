@@ -42,7 +42,7 @@ export const tech = [
   { id: 'langchain', name: 'LangChain', group: 'IA', stack: ['LangChain'], note: 'Asistentes que consultan bibliografía y modelos locales.' },
   { id: 'langgraph', name: 'LangGraph', group: 'IA', stack: ['LangGraph'], note: 'Clasifica cada pregunta para decidir cómo responderla.' },
   { id: 'ollama', name: 'Ollama', group: 'IA', stack: ['Ollama'], note: 'Modelos de lenguaje en mi propia máquina, sin internet.' },
-  { id: 'claude-code', name: 'Claude Code', group: 'IA', stack: [], note: 'Agente de IA que trabaja sobre el código desde la terminal.' },
+  { id: 'claude-code', name: 'Claude Code', group: 'IA', stack: ['Claude Code'], note: 'Agente de IA que trabaja sobre el código desde la terminal.' },
   { id: 'opencode', name: 'OpenCode', group: 'IA', stack: [], note: 'Agente de IA de código abierto, también en la terminal.' },
   { id: 'git', name: 'Git', group: 'Herramientas', stack: [], note: 'Para versionar mis proyectos.' },
   { id: 'github', name: 'GitHub', group: 'Herramientas', stack: [], note: 'En Re-cicla2 coordiné ahí el trabajo del equipo, dividido en 19 tareas.' },

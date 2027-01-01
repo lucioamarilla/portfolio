@@ -5,8 +5,8 @@ import { createTopology } from './topology.js';
 
 // En qué papel está anotado cada proyecto: [papel, columnas que ocupa]
 const PAPERS = {
-  'laboratorio-redes': ['rayada', 4], dotfiles: ['nota', 3], tfinder: ['lisa', 5],
-  sgiu: ['ticket', 3], 're-cicla2': ['carton', 3], javier: ['cuadriculada', 3], 'agro-chat': ['rayada', 3]
+  argos: ['cuadriculada', 5], 'laboratorio-redes': ['rayada', 4], dotfiles: ['nota', 3], tfinder: ['lisa', 5],
+  sgiu: ['ticket', 3], 're-cicla2': ['carton', 4], javier: ['cuadriculada', 6], 'agro-chat': ['rayada', 6]
 };
 const list = (items) => el('ul', { class: 'facts' }, ...items.map((t) => el('li', {}, t)));
 const jump = (id, text, className) => el('a', { href: `#${id}`, class: className }, text);
