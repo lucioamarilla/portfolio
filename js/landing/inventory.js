@@ -12,7 +12,7 @@ export function createInventory(tech, projects, texts) {
   function select(item) {
     current = item;
     for (const [id, slot] of slots) slot.setAttribute('aria-pressed', String(id === item.id));
-    still.src = `assets/figures/${item.id}.png`;
+    still.src = `assets/figures/${item.id}.webp`;
     const used = projects.filter((p) => p.stack.some((name) => item.stack.includes(name)));
     note.replaceChildren(el('h3', {}, item.name), el('p', {}, item.note),
       used.length ? el('p', { class: 'used' }, `${texts.usedIn} ${new Intl.ListFormat('es').format(used.map((p) => p.name))}.`) : '');
@@ -23,7 +23,7 @@ export function createInventory(tech, projects, texts) {
     el('h3', {}, group),
     el('ul', {}, ...tech.filter((t) => t.group === group).map((item) => {
       const slot = el('button', { type: 'button', class: 'slot', 'aria-pressed': 'false', onclick: () => select(item) },
-        el('img', { src: `assets/figures/${item.id}.png`, alt: '', width: 160, height: 160, loading: 'lazy' }), el('span', {}, item.name));
+        el('img', { src: `assets/figures/${item.id}.webp`, alt: '', width: 160, height: 160, loading: 'lazy' }), el('span', {}, item.name));
       slots.set(item.id, slot);
       return el('li', {}, slot);
     }))));

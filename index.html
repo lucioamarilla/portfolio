@@ -6,23 +6,19 @@
 <title>Lucio Amarilla | Portfolio</title>
 <meta name="description" content="Portfolio de Lucio Amarilla: redes, Linux y seguridad informática.">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/scene.css">
-<link rel="stylesheet" href="css/papers.css">
-<link rel="stylesheet" href="css/desktop.css">
-<link rel="stylesheet" href="css/network.css">
-<link rel="stylesheet" href="css/landing.css">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+<!-- build -->
+<link rel="stylesheet" href="dist/site-fb5b5b79.css">
+<script>
+  // Generado por tools/build.mjs: pide de una vez lo que usa el lado que se va a ver
+  if (location.protocol !== 'file:') {
+    const page = ['#sin-3d', '#proyectos', '#tecnologias', '#experiencia', '#sobre-mi', '#contacto'].includes(location.hash), ask = (href, rel, as) => document.head.append(Object.assign(document.createElement('link'), { rel, href, crossOrigin: '', ...(as && { as }) }));
+    (page ? ["dist/main-TAKKENAU.js","dist/chunk-5VUN5SGC.js","dist/landing-F7Z46KS4.js","dist/chunk-6PGHWZTD.js","dist/chunk-SAEDF3GA.js","dist/chunk-B2IJXLFV.js","dist/scene-E7OT6EZ2.js","dist/chunk-QRZUUETQ.js"] : ["dist/main-TAKKENAU.js","dist/chunk-5VUN5SGC.js","dist/room-app-25MPE63W.js","dist/chunk-QRZUUETQ.js","dist/chunk-SAEDF3GA.js","dist/chunk-B2IJXLFV.js"]).forEach((f) => ask(f, 'modulepreload'));
+    ["assets/fonts/covered-by-your-grace-latin-400-normal.woff2","assets/fonts/mynerve-latin-400-normal.woff2","assets/fonts/archivo-narrow-latin-400-normal.woff2","assets/fonts/archivo-narrow-latin-700-normal.woff2","assets/fonts/fantasque-sans-mono-latin-700-normal.woff2"].forEach((f) => ask(f, 'preload', 'font'));
+    if (page) ['dist/portrait-1.bin', ...(innerWidth < 760 ? [] : ['dist/portrait-2.bin'])].forEach((f) => ask(f, 'preload', 'fetch'));
   }
-}
 </script>
+<!-- /build -->
 </head>
 <body>
 <canvas id="scene" class="is-free" aria-label="Cuarto con escritorio en 3D"></canvas>
@@ -87,7 +83,7 @@
 <noscript><p class="sheet" style="position:fixed;inset:auto 24px 24px;padding:20px;background:#eceae2">Lucio Amarilla. Para ver el portfolio hace falta JavaScript. Mientras tanto: <a href="mailto:lucioamarilla37@gmail.com">lucioamarilla37@gmail.com</a> y <a href="https://github.com/lucioamarilla">github.com/lucioamarilla</a>.</p></noscript>
 <script>
   // Con doble clic (file://) los navegadores no cargan módulos: ahí se usa la versión en un solo archivo
-  document.body.append(Object.assign(document.createElement('script'), location.protocol === 'file:' ? { src: 'js/local.js' } : { type: 'module', src: 'js/main.js' }));
+  document.body.append(Object.assign(document.createElement('script'), location.protocol === 'file:' ? { src: 'dist/local.js' } : { type: 'module', src: 'dist/main-TAKKENAU.js' }));
 </script>
 </body>
 </html>

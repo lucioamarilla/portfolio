@@ -47,7 +47,7 @@ export function createSections({ profile, contact, experience, education, projec
 
   const about = section('sobre-mi', t.about, el('div', { class: 'letter' }, ...profile.about.map((text) => el('p', {}, text))));
 
-  const door = { image: el('img', { src: 'assets/door.png', alt: '', width: 179, height: 377, loading: 'lazy' }), text: el('p', {}, t.doorText) };
+  const door = { image: el('img', { src: 'assets/door.webp', alt: '', width: 179, height: 377, loading: 'lazy' }), text: el('p', {}, t.doorText) };
   const last = section('contacto', t.contact,
     el('div', { class: 'ending' },
       el('address', { class: 'sheet-paper', 'data-paper': 'ficha' }, ...contact.map((c) => el('p', {}, el('b', {}, c.label), link(c.text, c.url))),

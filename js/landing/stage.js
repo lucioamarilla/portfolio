@@ -1,11 +1,12 @@
 /* Un solo contexto WebGL para toda la página. Cada vista se dibuja ahí y se copia a su
    lienzo. Solo trabajan las que están en pantalla, y el bucle se apaga cuando nada se mueve.
-   Una vista es { canvas, scene, camera, block, update(dt) -> sigue en movimiento }. */
+   Una vista es { canvas, scene, camera, block, slow?, update(dt) -> sigue en movimiento }. */
 
 import * as THREE from 'three';
 
 export function createStage() {
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
+  renderer.debug.checkShaderErrors = false; // esperar el informe de cada shader frena el arranque
   renderer.setPixelRatio(1);
   const views = new Map(); // vista -> { visible, moving, ctx }
   let active = false, running = false, last = 0;
@@ -34,6 +35,10 @@ export function createStage() {
   }
 
   function frame(now) {
+    // Como mucho 60 cuadros por segundo, y la mitad si lo único que se ve se mueve despacio
+    let gap = 27;
+    for (const [view, state] of views) if (state.visible && state.moving && !view.slow) gap = 11;
+    if (now - last < gap) { requestAnimationFrame(frame); return; }
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     let moving = false;
@@ -51,13 +56,13 @@ export function createStage() {
     for (const [v, state] of views) if (!view || v === view) state.moving = true;
     if (running || !active) return;
     running = true;
-    last = performance.now();
+    last = performance.now() - 16;
     requestAnimationFrame(frame);
   }
 
   const seen = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) for (const [view, state] of views) if (view.canvas === target) { state.visible = isIntersecting; if (isIntersecting) wake(view); }
-  }, { rootMargin: '80px' });
+  }, { rootMargin: '-1px' });
   const sized = new ResizeObserver(() => wake());
 
   return {

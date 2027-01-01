@@ -1,9 +1,9 @@
 /* Letras, colores y márgenes seguros */
-@font-face { font-family: Mynerve; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/mynerve@6.0.1/files/mynerve-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: "Covered By Your Grace"; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/covered-by-your-grace@6.0.0/files/covered-by-your-grace-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@6.0.1/files/archivo-narrow-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: "Archivo Narrow"; font-weight: 700; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/archivo-narrow@6.0.1/files/archivo-narrow-latin-700-normal.woff2) format('woff2'); }
-@font-face { font-family: "Fantasque Sans Mono"; font-weight: 700; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fantasque-sans-mono@6.0.0/files/fantasque-sans-mono-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Mynerve; font-display: swap; src: url(../assets/fonts/mynerve-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: "Covered By Your Grace"; font-display: swap; src: url(../assets/fonts/covered-by-your-grace-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 400; font-display: swap; src: url(../assets/fonts/archivo-narrow-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: "Archivo Narrow"; font-weight: 700; font-display: swap; src: url(../assets/fonts/archivo-narrow-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: "Fantasque Sans Mono"; font-weight: 700; font-display: swap; src: url(../assets/fonts/fantasque-sans-mono-latin-700-normal.woff2) format('woff2'); }
 :root {
   /* Papel */
   --ink: #1f1d1b; --pen: #23304f; --red-pen: #b3261e; --sheet: #eceae2;

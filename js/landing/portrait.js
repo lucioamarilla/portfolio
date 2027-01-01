@@ -5,11 +5,31 @@
 import * as THREE from 'three';
 import { LEAVE, cutUp, gridFor, pairUp } from './pieces.js';
 
-export async function loadPoints(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`No se encontró ${url}`);
-  const buffer = await response.arrayBuffer(), count = new DataView(buffer).getUint32(4, true);
-  return { count, positions: new Int16Array(buffer, 8, count * 3), colors: new Uint8Array(buffer, 8 + count * 6, count * 3) };
+export async function loadPoints(parts) {
+  const loaded = await Promise.all(parts.map(async (url) => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`No se encontró ${url}`);
+    return unpack(new Uint8Array(await response.arrayBuffer()));
+  }));
+  const count = loaded.reduce((n, part) => n + part.count, 0), positions = new Int16Array(count * 3), colors = new Uint8Array(count * 3);
+  let at = 0;
+  for (const part of loaded) { positions.set(part.positions, at * 3); colors.set(part.colors, at * 3); at += part.count; }
+  return { count, positions, colors };
+}
+
+/** Cada canal viene como diferencias con el punto anterior: así se comprime a la mitad. Lo escribe tools/build.mjs. */
+function unpack(bytes) {
+  const count = bytes.length / 9, positions = new Int16Array(count * 3), colors = new Uint8Array(count * 3);
+  for (let c = 0; c < 3; c++) {
+    const low = c * 2 * count, tone = (6 + c) * count;
+    for (let i = 0, place = 0, value = 0; i < count; i++) {
+      const step = bytes[low + i] | bytes[low + count + i] << 8;
+      place += step >>> 1 ^ -(step & 1);
+      value = value + bytes[tone + i] & 255;
+      positions[i * 3 + c] = place * 8; colors[i * 3 + c] = value;
+    }
+  }
+  return { count, positions, colors };
 }
 
 const VERTEX = /* glsl */`
@@ -77,7 +97,8 @@ const SCENE_FRAGMENT = /* glsl */`
 
 /** canvas: toda la entrada de la página. spot: el lugar donde va la cara. */
 export function createPortraitView({ canvas, spot }, points, calm) {
-  const count = window.innerWidth < 760 ? Math.round(points.count * 0.55) : points.count; // vienen mezclados: un tramo ya es una muestra pareja
+  const { count } = points;
+  let busy = 1;
   const geometry = new THREE.BufferGeometry(), chance = new Float32Array(count * 4).map(() => Math.random());
   geometry.setAttribute('position', new THREE.BufferAttribute(points.positions.subarray(0, count * 3), 3, true));
   geometry.setAttribute('tone', new THREE.BufferAttribute(points.colors.subarray(0, count * 3), 3, true));
@@ -137,6 +158,8 @@ export function createPortraitView({ canvas, spot }, points, calm) {
     },
     /** Cuánto falta, en segundos, para que se haya ido el último pedazo y para que la cara esté armada. */
     timing: { clear: 1.25 / 1.15, whole: 2.9 / 1.15 },
+    /** Con el retrato armado y sin cursor, los puntos sueltos van tan lento que alcanza con la mitad de los cuadros. */
+    get slow() { return busy <= 0; },
     update(dt) {
       const ease = 1 - Math.exp(-7 * dt);
       uBuild.value = Math.min(9, uBuild.value + dt * 1.15);
@@ -147,6 +170,7 @@ export function createPortraitView({ canvas, spot }, points, calm) {
       uPush.value += (goal.push - uPush.value) * ease;
       cloud.rotation.y += (goal.yaw - cloud.rotation.y) * ease * 0.5;
       cloud.rotation.x += (goal.pitch - cloud.rotation.x) * ease * 0.5;
+      busy = uBuild.value < 3.4 || uPush.value > 0.02 || uWind.value.length() > 0.01 || Math.abs(goal.yaw - cloud.rotation.y) + Math.abs(goal.pitch - cloud.rotation.x) > 0.004 ? 0.3 : busy - dt;
       return !calm.matches; // siempre hay puntos en el aire; fuera de la pantalla se apaga solo
     }
   };

@@ -1,12 +1,12 @@
 /* Revisa los módulos sin abrir el navegador: imports que no existen, ciclos y capas cruzadas.
    Uso: node tools/check-modules.mjs */
 
-import { build } from './build-local.mjs';
+import { fingerprint } from './build.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..', 'js');
-const files = readdirSync(ROOT, { recursive: true }).filter((f) => f.endsWith('.js') && f !== 'local.js');
+const files = readdirSync(ROOT, { recursive: true }).filter((f) => f.endsWith('.js'));
 const source = Object.fromEntries(files.map((f) => [f, readFileSync(join(ROOT, f), 'utf8')]));
 const exported = (f) => new Set([...source[f].matchAll(/^export (?:async )?(?:const|let|function\*?|class) (?:\{([^}]+)\}|([\w$]+))/gm)].flatMap((m) => (m[1] ?? m[2]).split(',').map((s) => s.trim())));
 
@@ -43,7 +43,8 @@ const done = new Set();
 }).call(null, 'main.js', []);
 files.forEach((f) => { if (!done.has(f)) (function visit(file, path) { if (path.includes(file)) problems.push(`ciclo en ${file}`); else if (!done.has(file)) { graph[file].forEach((n) => visit(n, [...path, file])); done.add(file); } })(f, []); });
 
-if (!existsSync(join(ROOT, 'local.js')) || readFileSync(join(ROOT, 'local.js'), 'utf8') !== build()) problems.push('js/local.js quedó viejo: correr node tools/build-local.mjs');
+const built = join(ROOT, '../dist/source.txt');
+if (!existsSync(built) || readFileSync(built, 'utf8') !== fingerprint()) problems.push('dist/ quedó viejo: correr npm run build');
 
 const longest = files.map((f) => [source[f].split('\n').length, f]).sort((a, b) => b[0] - a[0]).slice(0, 3);
 console.log(`${files.length} módulos. Los más largos: ${longest.map(([n, f]) => `${relative('.', f)} (${n})`).join(', ')}`);

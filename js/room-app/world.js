@@ -24,6 +24,7 @@ import { SPOTS } from './spots.js';
 export function createStage(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.autoClear = false;
+  renderer.debug.checkShaderErrors = false; // esperar el informe de cada shader frena el arranque
   if (!renderer.extensions.has('EXT_color_buffer_float') && !renderer.extensions.has('EXT_color_buffer_half_float')) throw new Error('Sin texturas de punto flotante');
   const scene = new THREE.Scene();
   U.uSunDir.value.set(...LIGHT.sunDirection).normalize();

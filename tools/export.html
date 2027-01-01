@@ -27,9 +27,9 @@ for (const id of Object.keys(FIGURES)) {
   const figure = createFigure(id, material);
   figure.rotation.y = 0.5;
   renderer.render(new THREE.Scene().add(figure), camera);
-  window.figures[id] = renderer.domElement.toDataURL('image/png');
+  window.figures[id] = renderer.domElement.toDataURL('image/webp', 1);
   document.getElementById('out').append(Object.assign(new Image(), { src: window.figures[id], title: id }));
-  renderer.domElement.toBlob((blob) => save(`${id}.png`, blob));
+  renderer.domElement.toBlob((blob) => save(`${id}.webp`, blob), 'image/webp', 1);
 }
 
 // Retrato: se fotografía al personaje de los hombros para arriba y cada punto sale de un píxel visible

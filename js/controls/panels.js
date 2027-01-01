@@ -29,7 +29,7 @@ export function createCard(data, { onNetwork }) {
 
   function openTechnology(t) {
     const used = projects.filter((p) => p.stack.some((name) => t.stack.includes(name)));
-    open('impreso', t.name, el('img', { class: 'figure', src: `assets/figures/${t.id}.png`, alt: '', width: 160, height: 160 }), el('p', {}, t.note),
+    open('impreso', t.name, el('img', { class: 'figure', src: `assets/figures/${t.id}.webp`, alt: '', width: 160, height: 160 }), el('p', {}, t.note),
       used.length ? el('p', { class: 'note' }, `${ui.landing.usedIn} ${used.map((p) => p.name).join(', ')}.`) : null,
       el('p', {}, button(ui.allTech, () => cards.openTech(), 'link')));
   }

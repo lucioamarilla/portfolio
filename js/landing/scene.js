@@ -9,7 +9,7 @@ import { createRecompose } from './recompose.js';
 import { createStage } from './stage.js';
 
 export async function createLandingScene({ portrait, inventory }) {
-  const points = await loadPoints('assets/portrait.bin');
+  const points = await loadPoints(window.innerWidth < 760 ? ['dist/portrait-1.bin'] : ['dist/portrait-1.bin', 'dist/portrait-2.bin']); // en el celular alcanza con la primera tanda
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   let stage;
   try { stage = createStage(); } catch (reason) { drawFlatPortrait(portrait, points); throw reason; }

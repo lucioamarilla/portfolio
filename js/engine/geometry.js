@@ -13,24 +13,20 @@ function tessellate(geometry, maxEdge) {
   const source = names.map((n) => geometry.attributes[n].array);
   const out = [[], [], []];
   const limit = maxEdge * maxEdge, thinLimit = limit * 6.25; // las tiras finas necesitan menos cortes
-  const stack = [];
-  for (let i = 0; i < source[0].length / 3; i += 3) {
-    stack.push([i, i + 1, i + 2].map((v) => names.flatMap((_, k) => [...source[k].slice(v * sizes[k], (v + 1) * sizes[k])])));
+  const [P, N, T] = source, stack = [];
+  const far = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  const corner = (v) => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2], N[v * 3], N[v * 3 + 1], N[v * 3 + 2], T[v * 2], T[v * 2 + 1]];
+  for (let i = 0; i < P.length / 3; i += 3) {
+    stack.push([corner(i), corner(i + 1), corner(i + 2)]);
     while (stack.length) {
-      const t = stack.pop();
-      const lengths = [0, 1, 2].map((k) => {
-        const a = t[k], b = t[(k + 1) % 3];
-        return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-      });
-      const longest = Math.max(...lengths);
-      const shortest = Math.min(...lengths);
+      const t = stack.pop(), d0 = far(t[0], t[1]), d1 = far(t[1], t[2]), d2 = far(t[2], t[0]);
+      const longest = Math.max(d0, d1, d2), shortest = Math.min(d0, d1, d2);
       if (longest <= (shortest < limit * 0.03 ? thinLimit : limit)) {
         for (const v of t) { out[0].push(v[0], v[1], v[2]); out[1].push(v[3], v[4], v[5]); out[2].push(v[6], v[7]); }
         continue;
       }
-      const k = lengths.indexOf(longest);
-      const a = t[k], b = t[(k + 1) % 3], c = t[(k + 2) % 3];
-      const m = a.map((x, j) => (x + b[j]) / 2);
+      const k = d0 === longest ? 0 : d1 === longest ? 1 : 2;
+      const a = t[k], b = t[(k + 1) % 3], c = t[(k + 2) % 3], m = a.map((x, j) => (x + b[j]) / 2);
       stack.push([a, m, c], [m, b, c]);
     }
   }
@@ -45,14 +41,14 @@ function projectSkin(g, density, shift) {
   const size = g.boundingBox.getSize(new THREE.Vector3()).toArray();
   const long = size.indexOf(Math.max(...size));
   const { position } = g.attributes, uv = new Float32Array(position.count * 2);
-  const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3();
+  const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3(), side = new THREE.Vector3();
   for (let i = 0; i < position.count; i += 3) {
-    v.forEach((p, k) => p.fromBufferAttribute(position, i + k));
-    n.copy(v[1]).sub(v[0]).cross(v[2].clone().sub(v[0]));
-    const a = n.toArray().map(Math.abs), axis = a.indexOf(Math.max(...a));
-    const rest = [0, 1, 2].filter((k) => k !== axis);
-    if (rest[1] === long) rest.reverse();
-    v.forEach((p, k) => uv.set([p.getComponent(rest[0]) * density + shift, p.getComponent(rest[1]) * density + shift * 1.7], (i + k) * 2));
+    for (let k = 0; k < 3; k++) v[k].fromBufferAttribute(position, i + k);
+    n.copy(v[1]).sub(v[0]).cross(side.copy(v[2]).sub(v[0]));
+    const x = Math.abs(n.x), y = Math.abs(n.y), z = Math.abs(n.z), axis = x >= y && x >= z ? 0 : y >= z ? 1 : 2;
+    let first = axis === 0 ? 1 : 0, second = axis === 2 ? 1 : 2;
+    if (second === long) [first, second] = [second, first];
+    for (let k = 0; k < 3; k++) { uv[(i + k) * 2] = v[k].getComponent(first) * density + shift; uv[(i + k) * 2 + 1] = v[k].getComponent(second) * density + shift * 1.7; }
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
@@ -62,14 +58,23 @@ export const UP = new THREE.Vector3(0, 1, 0);
 /** Une los vértices iguales de triángulos vecinos: la placa calcula cada uno una sola vez. */
 function shareVertices(g) {
   const list = Object.values(g.attributes), count = g.attributes.position.count, stride = list.reduce((n, a) => n + a.itemSize, 0);
-  const row = new Int32Array(stride), kept = [], index = new Uint32Array(count), buckets = new Map();
-  const rows = new Int32Array(count * stride);
+  const kept = [], index = new Uint32Array(count), rows = new Int32Array((count + 1) * stride); // la fila que sigue a las guardadas es la que se está mirando
+  let size = 1024;
+  while (size < count * 2) size *= 2;
+  const table = new Int32Array(size).fill(-1);
+  const arrays = list.map((a) => a.array), sizes = list.map((a) => a.itemSize);
   for (let i = 0; i < count; i++) {
-    let k = 0, hash = 17;
-    for (const a of list) for (let c = 0; c < a.itemSize; c++) { row[k] = Math.round(a.array[i * a.itemSize + c] * 20000); hash = Math.imul(hash ^ row[k++], 16777619); }
-    const bucket = buckets.get(hash) ?? [];
-    let found = bucket.find((n) => { for (let j = 0; j < stride; j++) if (rows[n * stride + j] !== row[j]) return false; return true; });
-    if (found === undefined) { found = kept.length; kept.push(i); rows.set(row, found * stride); bucket.push(found); buckets.set(hash, bucket); }
+    const own = kept.length * stride;
+    let k = own, hash = 17;
+    for (let n = 0; n < arrays.length; n++) for (let c = 0, from = i * sizes[n]; c < sizes[n]; c++) { rows[k] = Math.round(arrays[n][from + c] * 20000); hash = Math.imul(hash ^ rows[k++], 16777619); }
+    let slot = (hash ^ hash >>> 15) & size - 1, found = -1;
+    while ((found = table[slot]) !== -1) {
+      let j = 0;
+      while (j < stride && rows[found * stride + j] === rows[own + j]) j++;
+      if (j === stride) break;
+      slot = slot + 1 & size - 1;
+    }
+    if (found === -1) { found = table[slot] = kept.length; kept.push(i); }
     index[i] = found;
   }
   const out = new THREE.BufferGeometry();
@@ -104,11 +109,12 @@ export class PartBuilder {
     const count = g.attributes.position.count;
     const c = new THREE.Color(color).multiplyScalar(0.93 + turn * 0.12); // ninguna pieza sale igual a la otra
     const tint = new Float32Array(count * 3), finish = new Float32Array(count * 2);
-    for (let i = 0; i < count; i++) { c.toArray(tint, i * 3); finish[i * 2] = gloss; finish[i * 2 + 1] = glow; }
+    const { r, g: green, b: blue } = c;
+    for (let i = 0; i < count; i++) { tint[i * 3] = r; tint[i * 3 + 1] = green; tint[i * 3 + 2] = blue; finish[i * 2] = gloss; finish[i * 2 + 1] = glow; }
     g.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
     g.setAttribute('finish', new THREE.BufferAttribute(finish, 2));
     const at = g.attributes.uv, coords = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) coords.set([at.getX(i), at.getY(i), layer], i * 3);
+    for (let i = 0; i < count; i++) { coords[i * 3] = at.array[i * 2]; coords[i * 3 + 1] = at.array[i * 2 + 1]; coords[i * 3 + 2] = layer; }
     g.setAttribute('skin', new THREE.BufferAttribute(coords, 3));
     g.deleteAttribute('uv');
     if (key !== null) g.setAttribute('keyId', new THREE.BufferAttribute(new Float32Array(count).fill(key), 1));
