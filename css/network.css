@@ -1,0 +1,33 @@
+/* Planilla y carteles de la red */
+/* Planilla de la red */
+#net { right: 22px; top: calc(var(--safe-top) + 58px); width: 362px; max-height: calc(100% - 100px); z-index: 3; }
+#net .paper { max-height: calc(100vh - 116px); padding: 28px 22px 20px; }
+#net .fields { gap: 0; border-top: 1px solid #6e6a5e; }
+#net .fields > * { padding: 2px 6px 2px 0; border-bottom: 1px solid #b5b0a1; }
+#net .fields dt { padding-right: 14px; color: #55514a; }
+#net .accent { color: #24682b; font-weight: 700; } #net .alert { color: var(--red-pen); font-weight: 700; }
+#net form { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: baseline; }
+#net form .tape { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+#net select { width: 100%; min-height: 34px; padding: 0; font: 400 21px/1.2 var(--hand); color: var(--pen); background: none; border: 0; border-bottom: 2px solid #6e6a5e; border-radius: 0; }
+#net ol { counter-reset: paso; font: 400 19px/1.25 var(--hand); color: var(--pen); }
+#net ol:empty { display: none; }
+#net ol li { padding: 2px 0 2px 26px; counter-increment: paso; position: relative; }
+#net ol li::before { content: counter(paso) ')'; position: absolute; left: 0; }
+#net ol li.is-fail { color: var(--red-pen); }
+#net-labels { position: fixed; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; }
+#net-labels.is-visible { visibility: visible; }
+.tag { position: absolute; left: 0; top: 0; padding: 2px 8px; border: 0; font: 700 14px/1.35 var(--mono); color: #111; white-space: nowrap; pointer-events: auto; background: #f1f0ea; }
+.tag:hover, .tag.is-active { background: #ffe14d; }
+.tag.is-down { color: #fff; background: #a3231b; }
+.tag.is-near::before { content: 'E'; margin-right: 7px; padding: 0 5px; color: #f1f0ea; background: #111; }
+@media (pointer: coarse) { .tag.is-near::before { display: none; } }
+#net-labels:not(.is-close) .device { display: none; }
+.tag.device { pointer-events: none; font-size: 12px; }
+@media (max-width: 1199px), (max-height: 699px) { .tag.device:not(.is-active) { display: none; } }
+
+@media (max-width: 760px) {
+  #net-toggle { right: 10px; }
+  #net { left: 12px; right: 12px; top: auto; bottom: 14px; width: auto; max-height: 56%; }
+  #net .paper { max-height: 56vh; }
+}
+@media (max-height: 460px) and (min-width: 761px) { #net { max-height: calc(100% - 80px); } }

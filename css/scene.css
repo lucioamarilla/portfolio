@@ -1,0 +1,79 @@
+/* Escena, pantalla de inicio y opciones */
+/* Escena */
+#scene { position: fixed; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; }
+#scene.is-free { cursor: grab; }
+#scene.is-free:active { cursor: grabbing; }
+#scene.is-hover, #scene.is-hover:active { cursor: pointer; }
+
+/* Lo que va encima de la escena aparece con .is-visible */
+.ui { position: fixed; box-sizing: border-box; visibility: hidden; }
+.ui.is-visible { visibility: visible; }
+
+/* Cinta de enmascarar escrita con marcador: todo lo que se aprieta */
+.tape {
+  box-sizing: border-box; min-height: 40px; padding: 5px 20px 3px; border: 0; border-radius: 0; color: #1d1a18; font: 400 25px/1.15 var(--marker); letter-spacing: .02em; text-align: left; white-space: nowrap;
+  background: var(--grain, none), repeating-linear-gradient(90deg, transparent 0 9px, rgb(120 92 40 / .1) 9px 10px), #d3bd84;
+  clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 14%, calc(100% - 4px) 27%, 100% 41%, calc(100% - 3px) 58%, 100% 72%, calc(100% - 4px) 86%, 100% 100%, 3px 100%, 0 88%, 4px 74%, 0 60%, 3px 44%, 0 29%, 4px 13%);
+}
+.tape:hover { background-color: #e6d29a; }
+.tape:active { translate: 1px 2px; }
+.tape:focus-visible { outline: 3px solid #1d1a18; outline-offset: -5px; box-shadow: none; }
+.tape.is-red { color: #8f1d16; }
+
+/* Etiqueta impresa, como las de los cables */
+.sticker { min-height: 28px; padding: 4px 10px; border: 0; color: #111; font: 700 15px/1.3 var(--mono); background: #f1f0ea; box-shadow: inset 0 0 0 1px #b9b6aa; }
+.sticker:hover { background: #ffe14d; }
+
+/* Pantalla de inicio. En computadora el nombre está pintado en la pared del pasillo */
+#start { position: fixed; inset: 0; z-index: 6; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-sizing: border-box; padding: 32px clamp(24px, 9vw, 170px); pointer-events: none; }
+#start.is-gone { visibility: hidden; }
+#start .row { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; margin-top: 26vh; }
+#start .tape { min-height: 1.55em; font-size: clamp(25px, 1.95vw, 46px); pointer-events: auto; }
+#start .tape:nth-of-type(even) { rotate: -.8deg; }
+#start-enter { rotate: .6deg; }
+#start #start-enter { padding-inline: 26px; font-size: clamp(34px, 2.8vw, 66px); }
+#start-tagline { display: none; }
+#start-text { max-width: 34ch; padding: 0 0 12px; color: #fff; }
+#start-text:empty { display: none; }
+.is-ready:not(.is-page) #start-name:not(.is-shown) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#start-name { font: 400 clamp(56px, 7vw, 104px)/.82 var(--marker); color: #e8e2cf; }
+body:not(.is-ready) #start .row { margin-top: 24px; }
+#progress { position: relative; }
+#progress::after { content: ''; position: absolute; left: 20px; right: 20px; bottom: 5px; height: 4px; background: #1d1a18; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); }
+.is-ready #progress, .no-3d #progress, body:not(.is-ready) :is(#start-enter, #start-view) { display: none; }
+
+/* Opciones */
+#hud { right: 16px; top: var(--safe-top); z-index: 4; display: flex; gap: 6px; }
+#toast { max-width: calc(100% - 24px); left: 50%; top: calc(var(--safe-top) + 44px); z-index: 7; translate: -50% 0; width: max-content; pointer-events: none; }
+#hint { left: 50%; bottom: var(--safe-bottom); translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: calc(100% - 24px); pointer-events: none; user-select: none; }
+#hint li { padding: 4px 10px; font: 700 15px/1.3 var(--mono); color: #111; background: #f1f0ea; }
+#hint b { margin-right: 1ch; padding: 0 5px; color: #f1f0ea; background: #111; }
+#label { will-change: transform; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; }
+kbd { display: grid; place-items: center; width: 27px; height: 27px; margin-left: -8px; font: 400 23px/1 var(--marker); color: var(--red-pen); border: 2px solid var(--red-pen); border-radius: 47% 53% 44% 56%; }
+#stand { left: 16px; top: var(--safe-top); z-index: 4; }
+
+/* Los objetos como botones: solo para quien navega con Tab */
+#hotspots { position: fixed; left: 0; top: 0; z-index: -1; }
+.hotspot { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; border: 0; }
+
+/* Palanca táctil */
+#stick { display: none; position: fixed; left: 22px; bottom: calc(var(--safe-bottom) + 16px); z-index: 3; width: 116px; height: 116px; border-radius: 50%; background: rgb(0 0 0 / .4); border: 3px solid rgb(0 0 0 / .55); touch-action: none; }
+#stick i { position: absolute; inset: 30px; border-radius: 50%; background: #2c2c2c; box-shadow: inset 0 0 0 5px #3f3f3f; }
+@media (pointer: coarse) { .is-walking #stick { display: block; } }
+@media (pointer: coarse) { #hint { bottom: calc(var(--safe-bottom) + 150px); } body:has(#card.is-visible, #net.is-visible) #stick { display: none; } }
+#net-toggle { position: fixed; right: 16px; top: calc(var(--safe-top) + 46px); z-index: 3; }
+
+@media (max-width: 760px) {
+  #start { justify-content: flex-end; padding: 24px 22px calc(var(--safe-bottom) + 24px); }
+  .is-ready:not(.is-page) #start-name:not(.is-shown) { position: static; width: auto; height: auto; clip-path: none; }
+  #start-name { font-size: 74px; text-shadow: 3px 4px 0 rgb(0 0 0 / .5); } #start-tagline { display: block; margin-top: 8px; font: 400 21px/1.25 var(--hand); color: #e8e2cf; text-shadow: 1px 2px 0 rgb(0 0 0 / .7); }
+  #start .row { flex-flow: row wrap; margin-top: 16px; } #start .tape { font-size: 23px; } #start #start-enter { font-size: 34px; }
+  #hud { right: 10px; gap: 4px; } #stand { left: 10px; top: calc(var(--safe-top) + 44px); font-size: 23px; }
+  #hud .sticker { min-height: 34px; padding: 4px 7px; font-size: 13px; }
+  #toast { top: calc(var(--safe-top) + 52px); }
+  body:has(#music.is-visible) #hint { display: none; }
+}
+@media (max-height: 460px) and (min-width: 761px) { #start .row { margin-top: 44vh; flex-direction: row; } }
+
+/* Con la página abierta, el cuarto no se ve ni se puede usar */
+.is-page :is(#scene, #start, #hud, #hotspots, #desktop, #net, #net-labels, #net-toggle, #music, #card, #label, #hint, #stand, #stick, #toast) { display: none; }

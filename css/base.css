@@ -1,0 +1,14 @@
+/* Base */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+html.is-page, .is-page body { height: auto; overflow: visible; overflow-x: clip; }
+body, button, input, select { font: 400 17px/1.4 var(--print); color: var(--ink); }
+h1, h2, h3, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-size: inherit; font-weight: 700; }
+a { color: #1b4a9a; text-underline-offset: 3px; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #000; }
+::selection { background: rgb(226 214 60 / .7); }
+
+@media print { html, body, html.is-page body { height: auto; overflow: visible; background: #fff; } }

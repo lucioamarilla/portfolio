@@ -1,0 +1,88 @@
+/* La PC: escritorio de Hyprland */
+/* ---------- La PC: mi escritorio de Hyprland ---------- */
+#desktop, #desktop :is(button, input) { font: 700 15px/1.32 var(--mono); color: var(--t-text); }
+#desktop a { color: var(--t-cyan); }
+#desktop ::selection { background: #444; }
+.window { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden; pointer-events: auto; background: #050505; border: 2px solid #4a1518; border-radius: 6px; }
+/* .on-monitor: cada vista va apoyada sobre su pantalla 3D (la posición la calcula createDesktop).
+   Sin esa clase (celular), la terminal ocupa la pantalla y la segunda vista no se muestra. */
+#desktop { inset: 0; pointer-events: none; }
+#main-view, #side-view { position: absolute; box-sizing: border-box; background: #000; }
+#main-view { inset: 64px 10px 10px; max-width: 900px; margin-inline: auto; padding: 0 3px 3px; display: flex; flex-direction: column; container: main-view / inline-size; }
+.on-monitor #main-view { inset: auto; max-width: none; margin: 0; }
+#side-view { left: 0; top: 0; padding: 3px; transform-origin: 0 0; display: flex; flex-direction: column; gap: 4px; }
+#side-view.is-offscreen { visibility: hidden; }
+#side-projects { flex: 1; }
+#bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 3px 12px; font-size: 13px; line-height: 1.5; }
+#bar > :first-child, #bar > :last-child { width: 14ch; } #bar-clock { text-align: right; color: #a9d18e; }
+#bar-spaces { display: flex; gap: 2px; }
+#bar-spaces i { min-width: 24px; text-align: center; font-style: normal; color: #0c1a22; background: #4b7f95; border-radius: 9px; }
+#bar-spaces .is-active { min-width: 42px; background: #a9c3ff; }
+#terminal { flex: 1; display: flex; flex-direction: column; border-color: #a32a30; }
+.side { padding: 9px 13px; overflow: auto; }
+#desktop .side, #desktop .side button { font-size: inherit; line-height: 1.32; }
+.side h2 { margin-bottom: 3px; color: var(--t-yellow); }
+.side li button { display: grid; grid-template-columns: 25ch 1fr; gap: 1ch; width: 100%; padding: 1px 0; text-align: left; background: none; border: 0; }
+.side li button:hover { color: #000; background: var(--t-yellow); }
+.side li small { font-size: 1em; color: var(--t-magenta); }
+.side li button:hover small { color: inherit; }
+
+#screen { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; container-type: inline-size; overscroll-behavior: contain; }
+#screen, .side { scrollbar-width: thin; scrollbar-color: #444 transparent; }
+#output > * { overflow-wrap: anywhere; }
+#output > .block { margin: 3px 0 16px; }
+.line { display: flex; align-items: baseline; gap: 1ch; }
+.echo > .line > :last-child { white-space: pre-wrap; min-width: 0; color: var(--t-green); }
+.seg { display: inline-block; flex: none; padding: 0 14px 0 9px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); }
+.seg.date { color: #dfe8f2; background: var(--t-blue); }
+.seg.path { margin-left: -8px; padding-left: 16px; color: #dff; background: var(--t-cyan); }
+.seg.user { color: #7d127d; background: var(--t-yellow); }
+#desktop #command { flex: 1; min-width: 0; padding: 0; color: var(--t-green); background: none; border: 0; outline: 0; box-shadow: none; caret-color: #ddd; }
+#prompt.is-busy { opacity: 0; }
+.accent { color: var(--t-yellow); } .alert { color: #e0474e; } .dim { color: var(--t-dim); }
+.ascii { font: inherit; line-height: 1.3; overflow-x: auto; }
+.bullets li { padding-left: 2ch; text-indent: -2ch; }
+.stack > * + * { margin-top: 7px; }
+#desktop .fields dt { color: var(--t-cyan); }
+#desktop .run { padding: 0; color: var(--t-green); background: none; border: 0; text-align: left; }
+#desktop .run:hover { color: #000; background: var(--t-green); }
+.files { display: flex; flex-wrap: wrap; gap: 0 3ch; }
+.neofetch { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 4ch; align-items: center; }
+.neofetch pre { font: inherit; line-height: 1.2; color: var(--t-red); }
+.neofetch h4 { margin: 0; font: inherit; white-space: pre-wrap; } .neofetch p { padding-left: 1ch; margin-left: .5ch; border-left: 2px solid currentColor; } .neofetch p span { color: var(--t-text); }
+.y { color: var(--t-yellow); } .b { color: #2f7fd0; } .g { color: var(--t-green); } .m { color: #c03cc0; }
+.swatches { display: flex; gap: 1.6ch; margin-top: 8px; }
+.ports { border-collapse: collapse; }
+.ports td, .ports th { padding: 0 2.5ch 0 0; text-align: left; font-weight: inherit; vertical-align: top; }
+.ports td:not(:last-child), .ports th { white-space: nowrap; }
+.ports td { overflow-wrap: break-word; }
+.ports th { color: var(--t-cyan); }
+@container (max-width: 560px) {
+  .neofetch { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ports td, .ports th { padding-right: 1.4ch; }
+}
+#quick { display: flex; flex-wrap: wrap; padding: 0 4px; border-top: 2px solid #1b1b1b; }
+#desktop #quick button { min-height: 32px; padding: 0 9px; color: var(--t-dim); background: none; border: 0; }
+#desktop #quick button:hover { color: #000; background: var(--t-yellow); }
+#desktop :focus-visible { outline: 2px solid var(--t-yellow); outline-offset: -2px; box-shadow: none; }
+
+/* PC apagada y arranque */
+#boot, #power-off { display: none; }
+#desktop:not([data-power="on"]) :is(.window, #bar) { display: none; }
+#desktop:not([data-power="on"]) :is(#main-view, #side-view) { background: none; }
+#desktop[data-power="boot"] #boot { display: block; box-sizing: border-box; height: 100%; overflow: hidden; padding: 16px 20px; background: #000; cursor: pointer; }
+#boot p { white-space: pre-wrap; }
+#boot b { color: var(--t-green); }
+#boot small { display: block; margin-top: 14px; font-size: 1em; color: var(--t-dim); }
+#desktop[data-power="off"] #power-off { display: grid; place-items: center; height: 100%; pointer-events: auto; }
+#desktop #power-on { font: 400 34px/1.15 var(--marker); color: #1d1a18; padding: 8px 26px 6px; }
+#desktop[data-power="off"]:not(.on-monitor) #main-view { background: #000; }
+#desktop:not(.on-monitor) #main-view { pointer-events: auto; }
+
+@media (max-width: 760px) {
+  #main-view { top: 112px; }
+  body:has(#music.is-visible) #desktop:not(.on-monitor) #main-view { bottom: 264px; }
+  #desktop, #desktop :is(button, input) { font-size: 14px; }
+  #desktop #quick button { flex: 1 0 auto; }
+}
+@media (pointer: coarse) { #desktop #command { font-size: 16px; } #desktop #quick button { min-height: 42px; } } /* 16px evita el zoom de iOS */
